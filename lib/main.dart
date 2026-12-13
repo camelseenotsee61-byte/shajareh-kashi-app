@@ -100,8 +100,6 @@ class FamilyTreePage extends StatefulWidget {
 }
 
 class _FamilyTreePageState extends State<FamilyTreePage> {
-  String selectedFilter = 'همه';
-
   final List<FamilyMember> allMembers = [
     // --- نسل اول (ریشه‌ها و اجداد) ---
     FamilyMember(
@@ -156,40 +154,34 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       spouse: 'عصمت بهجتی',
       description: 'فرزند ارشد خانواده - دارای ۵ فرزند (محسن، جواد، محمد، مهدیه، فاطمه)',
     ),
-    // فرزندان حسن
     FamilyMember(
       id: 'hasan_mohsen',
       name: 'محسن کاشی حسینی',
       birthDate: '۱۳۵۸/۱۲/۱۰',
-      parentName: 'مرحوم حسن کاشی حسینی',
       description: 'فرزند مرحوم حسن کاشی حسینی و عصمت بهجتی',
     ),
     FamilyMember(
       id: 'hasan_javad',
       name: 'جواد کاشی حسینی',
       birthDate: '۱۳۶۲/۰۴/۰۵',
-      parentName: 'مرحوم حسن کاشی حسینی',
       description: 'فرزند مرحوم حسن کاشی حسینی و عصمت بهجتی',
     ),
     FamilyMember(
       id: 'hasan_mohammad',
       name: 'محمد کاشی حسینی',
       birthDate: '۱۳۶۳/۱۲/۰۳',
-      parentName: 'مرحوم حسن کاشی حسینی',
       description: 'فرزند مرحوم حسن کاشی حسینی و عصمت بهجتی',
     ),
     FamilyMember(
       id: 'hasan_mahdieh',
       name: 'مهدیه کاشی حسینی',
       birthDate: '۱۳۶۵/۰۵/۲۵',
-      parentName: 'مرحوم حسن کاشی حسینی',
       description: 'فرزند مرحوم حسن کاشی حسینی و عصمت بهجتی',
     ),
     FamilyMember(
       id: 'hasan_fatemeh',
       name: 'فاطمه کاشی حسینی',
       birthDate: '۱۳۷۱/۰۶/۰۸',
-      parentName: 'مرحوم حسن کاشی حسینی',
       description: 'فرزند مرحوم حسن کاشی حسینی و عصمت بهجتی',
     ),
 
@@ -202,33 +194,28 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       spouse: 'مرحومه معصومه قدمی',
       description: 'دارای ۴ فرزند (اعظم، مهدی، سمیه، محمد)',
     ),
-    // فرزندان حسین
     FamilyMember(
       id: 'hosein_azam',
       name: 'اعظم کاشی حسینی',
       birthDate: '۱۳۵۷/۰۸/۱۷',
-      parentName: 'مرحوم حسین کاشی حسینی',
       description: 'فرزند مرحوم حسین کاشی حسینی و مرحومه معصومه قدمی',
     ),
     FamilyMember(
       id: 'hosein_mehdi',
       name: 'مهدی کاشی حسینی',
       birthDate: '۱۳۶۱/۰۱/۰۱',
-      parentName: 'مرحوم حسین کاشی حسینی',
       description: 'فرزند مرحوم حسین کاشی حسینی و مرحومه معصومه قدمی',
     ),
     FamilyMember(
       id: 'hosein_somayyeh',
       name: 'سمیه کاشی حسینی',
       birthDate: '۱۳۶۳/۰۲/۰۳',
-      parentName: 'مرحوم حسین کاشی حسینی',
       description: 'فرزند مرحوم حسین کاشی حسینی و مرحومه معصومه قدمی',
     ),
     FamilyMember(
       id: 'hosein_mohammad',
       name: 'محمد کاشی حسینی',
       birthDate: '۱۳۶۷',
-      parentName: 'مرحوم حسین کاشی حسینی',
       description: 'فرزند مرحوم حسین کاشی حسینی و مرحومه معصومه قدمی',
     ),
 
@@ -237,26 +224,22 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       id: 'ali',
       name: 'جناب علی کاشی حسینی',
       birthDate: '۱۳۳۹/۰۱/۰۱',
-      spouse: 'سرکار خانم زهرا بیدگلی',
+      spouse: 'زهرا بیدگلی',
       description: 'دارای ۳ فرزند (زینب، صغرا، حسن)',
     ),
-    // فرزندان علی
     FamilyMember(
       id: 'ali_zeinab',
       name: 'زینب کاشی حسینی',
-      parentName: 'جناب علی کاشی حسینی',
       description: 'فرزند جناب علی کاشی حسینی و زهرا بیدگلی',
     ),
     FamilyMember(
       id: 'ali_soghra',
       name: 'صغرا کاشی حسینی',
-      parentName: 'جناب علی کاشی حسینی',
       description: 'فرزند جناب علی کاشی حسینی و زهرا بیدگلی',
     ),
     FamilyMember(
       id: 'ali_hasan',
       name: 'حسن کاشی حسینی',
-      parentName: 'جناب علی کاشی حسینی',
       description: 'فرزند جناب علی کاشی حسینی و زهرا بیدگلی',
     ),
 
@@ -265,15 +248,13 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       id: 'soghra',
       name: 'سرکار خانم صغرا کاشی حسینی',
       birthDate: '۱۳۴۸/۰۱/۰۱',
-      spouse: 'جناب قاسم حسینی',
+      spouse: 'قاسم حسینی',
       description: 'دارای ۱ فرزند (امیر)',
     ),
-    // فرزند صغرا
     FamilyMember(
       id: 'soghra_amir',
       name: 'امیر حسینی',
       birthDate: '۱۳۶۲/۰۹/۲۷',
-      parentName: 'سرکار خانم صغرا کاشی حسینی',
       description: 'فرزند قاسم حسینی و صغرا کاشی حسینی',
     ),
 
@@ -282,29 +263,25 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       id: 'masoumeh',
       name: 'سرکار خانم معصومه کاشی حسینی',
       birthDate: '۱۳۴۹/۱۱/۰۱',
-      spouse: 'جناب رسول قدرتی',
+      spouse: 'رسول قدرتی',
       description: 'دارای ۳ فرزند (علی، فاطمه، ساجده)',
     ),
-    // فرزندان معصومه
     FamilyMember(
       id: 'masoumeh_ali',
       name: 'علی قدرتی',
       birthDate: '۱۳۷۳/۱۰/۰۶',
-      parentName: 'سرکار خانم معصومه کاشی حسینی',
       description: 'فرزند رسول قدرتی و معصومه کاشی حسینی',
     ),
     FamilyMember(
       id: 'masoumeh_fatemeh',
       name: 'فاطمه قدرتی',
       birthDate: '۱۳۷۵/۰۸/۰۵',
-      parentName: 'سرکار خانم معصومه کاشی حسینی',
       description: 'فرزند رسول قدرتی و معصومه کاشی حسینی',
     ),
     FamilyMember(
       id: 'masoumeh_sajedeh',
       name: 'ساجده قدرتی',
       birthDate: '۱۳۸۱/۱۲/۲۶',
-      parentName: 'سرکار خانم معصومه کاشی حسینی',
       description: 'فرزند رسول قدرتی و معصومه کاشی حسینی',
     ),
 
@@ -313,26 +290,22 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       id: 'fatemeh',
       name: 'سرکار خانم فاطمه کاشی حسینی',
       birthDate: '۱۳۵۴/۰۴/۰۷',
-      spouse: 'جناب سعید بیدگلی',
+      spouse: 'سعید بیدگلی',
       description: 'دارای ۳ فرزند (حامد، زهرا، امیرمحمد)',
     ),
-    // فرزندان فاطمه
     FamilyMember(
       id: 'fatemeh_hamed',
       name: 'حامد بیدگلی',
-      parentName: 'سرکار خانم فاطمه کاشی حسینی',
       description: 'فرزند سعید بیدگلی و فاطمه کاشی حسینی',
     ),
     FamilyMember(
       id: 'fatemeh_zahra',
       name: 'زهرا بیدگلی',
-      parentName: 'سرکار خانم فاطمه کاشی حسینی',
       description: 'فرزند سعید بیدگلی و فاطمه کاشی حسینی',
     ),
     FamilyMember(
       id: 'fatemeh_amirmohammad',
       name: 'امیرمحمد بیدگلی',
-      parentName: 'سرکار خانم فاطمه کاشی حسینی',
       description: 'فرزند سعید بیدگلی و فاطمه کاشی حسینی',
     ),
 
@@ -344,33 +317,28 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
       spouse: 'سرکار خانم منصوره رسولی (متولد ۲۴ دی ۱۳۶۲)',
       description: 'دارای ۴ فرزند (امیررضا، ریحانه، امیرعباس، زینب)',
     ),
-    // فرزندان حمید
     FamilyMember(
       id: 'hamid_amirreza',
       name: 'امیررضا حسینی',
       birthDate: '۱۳۸۶/۱۲/۲۱',
-      parentName: 'جناب حمید حسینی',
       description: 'فرزند ارشد جناب حمید حسینی و منصوره رسولی',
     ),
     FamilyMember(
       id: 'hamid_reyhaneh',
       name: 'ریحانه حسینی',
       birthDate: '۱۳۹۰/۰۶/۱۲',
-      parentName: 'جناب حمید حسینی',
       description: 'فرزند جناب حمید حسینی و منصوره رسولی',
     ),
     FamilyMember(
       id: 'hamid_amirabbas',
       name: 'امیرعباس حسینی',
       birthDate: '۱۳۹۳/۰۹/۲۲',
-      parentName: 'جناب حمید حسینی',
       description: 'فرزند جناب حمید حسینی و منصوره رسولی',
     ),
     FamilyMember(
       id: 'hamid_zeinab',
       name: 'زینب حسینی',
       birthDate: '۱۳۹۵/۱۰/۲۲',
-      parentName: 'جناب حمید حسینی',
       description: 'فرزند جناب حمید حسینی و منصوره رسولی',
     ),
   ];
@@ -419,8 +387,6 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
                   children: [
                     if (member.spouse != null)
                       Text('همسر: ${member.spouse}', style: const TextStyle(fontSize: 12, color: Colors.white70)),
-                    if (member.parentName != null)
-                      Text('فرزند: ${member.parentName}', style: const TextStyle(fontSize: 12, color: Colors.white70)),
                     if (isDeceased) ...[
                       if (member.birthDate != null)
                         Text('تاریخ زمینی شدن: ${member.birthDate}', style: const TextStyle(fontSize: 12, color: Colors.amberAccent)),
@@ -456,8 +422,6 @@ class _FamilyTreePageState extends State<FamilyTreePage> {
                         children: [
                           if (member.spouse != null)
                             Text('همسر: ${member.spouse}\n', style: const TextStyle(color: Colors.white)),
-                          if (member.parentName != null)
-                            Text('والد: ${member.parentName}\n', style: const TextStyle(color: Colors.white)),
                           if (isDeceased) ...[
                             if (member.birthDate != null)
                               Text('تاریخ زمینی شدن: ${member.birthDate}', style: const TextStyle(color: Colors.amberAccent)),
